@@ -54,20 +54,20 @@ function App() {
       <HeroSection />
       <IntroSection />
       <WorkSection filter={filter} onFilterChange={setFilter} />
-      <ShowreelSection />
+      {/* <ShowreelSection /> */}
       <ServicesSection />
       <PricingSection />
       <WhySection />
       <ProcessSection />
-      <EditingApproachSection />
-      <ThumbnailsSection />
-      <SocialSection />
+      {/* <EditingApproachSection /> */}
+      {/* <ThumbnailsSection /> */}
+      {/* <SocialSection /> */}
       <AboutSection />
       <ToolsSection />
-      <CollaborationSection />
-      <TestimonialsSection />
+      {/* <CollaborationSection /> */}
+      {/* <TestimonialsSection /> */}
       <FAQSection />
-      <FinalCTASection />
+      {/* <FinalCTASection /> */}
       <ContactSection />
       <SiteFooter />
     </main>
