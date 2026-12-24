@@ -5,13 +5,13 @@ import { SectionHeader } from "../ui/SectionHeader"
 export function WhySection() {
   return (
     <section className="why">
-      <div className="shell">
+      {/* <div className="shell">
         <SectionHeader
           eyebrow="[ RETENTION / PRACTICE ]"
           title="MADE TO KEEP THEM WATCHING"
           copy="Strong hooks, tight pacing and upload-ready delivery — from the first frame to the end screen."
         />
-      </div>
+      </div> */}
       <div className="why-track">
         {whyHighlights.map((item, index) => (
           <div className="why-card" key={item}>

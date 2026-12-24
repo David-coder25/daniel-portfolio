@@ -74,7 +74,7 @@ export function AboutSection() {
   return (
     <section className="about shell" id="about">
       <div className="about-visual reveal">
-        <img src={media.camera} alt="Cinema camera in a dark studio" />
+        <img src="/image.png" alt="Portrait of Daniel T." />
         <span>
           TIRUNELVELI, INDIA
           <br />

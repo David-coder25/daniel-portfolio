@@ -1,5 +1,5 @@
-import { media } from "../../data/portfolio"
-import { ButtonLink } from "../ui/ButtonLink"
+import { media } from "../../data/portfolio";
+import { ButtonLink } from "../ui/ButtonLink";
 
 export function HeroSection() {
   return (
@@ -28,21 +28,18 @@ export function HeroSection() {
         </div>
       </div>
       <div className="hero-content">
-        <div className="hero-kicker">
-          <span>FREELANCE VIDEO EDITOR</span>
-          <span>REMOTE WORLDWIDE</span>
-        </div>
         <h1>
-          <span>VIDEOS THAT</span>
-          <span>
-            HOLD <em>ATTENTION.</em>
-          </span>
+          <span>Daniel T</span>
         </h1>
+        <div className="hero-highlights">
+          <span className="hero-highlight">Freelance Video Editor</span>
+          <span className="hero-highlight">Remote Worldwide</span>
+        </div>
+        <p className="hero-message">Videos that hold attention.</p>
         <div className="hero-bottom">
           <div className="hero-summary">
             <p>
-              Travel vlogs, YouTube videos and AI UGC ads, edited for
-              retention.
+              Travel vlogs, YouTube videos and AI UGC ads, edited for retention.
             </p>
           </div>
           <div className="hero-actions">
@@ -54,5 +51,5 @@ export function HeroSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
