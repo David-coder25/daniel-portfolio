@@ -26,11 +26,11 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="footer-word">
-        DANIEL T<span>.</span>
+        DANIEL<span>.</span>
       </div>
       <div className="footer-bottom">
         <span>
-          © 2026 DANIEL T — VIDEO EDITOR · TIRUNELVELI, INDIA · REMOTE
+          © 2026 DANIEL — VIDEO EDITOR · TIRUNELVELI, INDIA · REMOTE
           WORLDWIDE.
         </span>
         <span>CUT WITH PURPOSE.</span>
