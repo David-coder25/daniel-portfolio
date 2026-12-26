@@ -16,7 +16,7 @@ export function ContactSection() {
     event.preventDefault()
 
     const form = event.currentTarget
-    const scriptUrl = import.meta.env.GOOGLE_SCRIPT_URL
+    const scriptUrl = import.meta.env.VITE_GOOGLE_SCRIPT_URL
     if (!scriptUrl) {
       setSubmissionStatus("error")
       setSubmissionMessage(
