@@ -7,12 +7,75 @@ import { Arrow } from "../ui/Arrow"
 import { SectionHeader } from "../ui/SectionHeader"
 
 export function ContactSection() {
-  const [sent, setSent] = useState(false)
+  const [submissionStatus, setSubmissionStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle")
+  const [submissionMessage, setSubmissionMessage] = useState("")
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    setSent(true)
+    const form = event.currentTarget
+    const scriptUrl = import.meta.env.GOOGLE_SCRIPT_URL
+    if (!scriptUrl) {
+      setSubmissionStatus("error")
+      setSubmissionMessage(
+        "The contact form is not configured yet. Please email me directly.",
+      )
+      return
+    }
+
+    const formData = new FormData(form)
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      type: String(formData.get("type") ?? ""),
+      budget: String(formData.get("budget") ?? ""),
+      message: String(formData.get("message") ?? "").trim(),
+    }
+
+    setSubmissionStatus("sending")
+    setSubmissionMessage("")
+
+    try {
+      const response = await fetch(scriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      })
+
+      if (response.status !== 200) {
+        throw new Error(`The request failed with status ${response.status}.`)
+      }
+
+      const result: unknown = await response.json()
+      if (
+        typeof result !== "object" ||
+        result === null ||
+        !("ok" in result) ||
+        result.ok !== true
+      ) {
+        const errorMessage =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "The request was not accepted."
+        throw new Error(errorMessage)
+      }
+
+      form.reset()
+      setSubmissionStatus("sent")
+      setSubmissionMessage("Your request was sent successfully.")
+    } catch (error) {
+      setSubmissionStatus("error")
+      setSubmissionMessage(
+        error instanceof Error
+          ? `${error.message} Please try again or email me directly.`
+          : "Unable to send your request. Please try again or email me directly.",
+      )
+    }
   }
 
   return (
@@ -126,10 +189,25 @@ export function ContactSection() {
             placeholder="THE IDEA, TIMELINE, DELIVERABLES..."
           />
         </label>
-        <button className="submit" type="submit">
-          <span>{sent ? "PROJECT RECEIVED" : "SEND PROJECT"}</span>
+        <button
+          className="submit"
+          type="submit"
+          disabled={submissionStatus === "sending"}
+        >
+          <span>
+            {submissionStatus === "sending" ? "SENDING..." : "SEND PROJECT"}
+          </span>
           <Arrow />
         </button>
+        {submissionMessage && (
+          <p
+            className={`form-status form-status-${submissionStatus}`}
+            role={submissionStatus === "error" ? "alert" : "status"}
+            aria-live="polite"
+          >
+            {submissionMessage}
+          </p>
+        )}
       </form>
     </section>
   )
